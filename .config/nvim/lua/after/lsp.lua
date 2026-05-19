@@ -18,13 +18,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(event)
     local opts = { buffer = event.buf }
 
-    vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', opts)
-    vim.keymap.set('n', 'gd', '<cmd>Telescope lsp_definitions<cr>', opts)
-    vim.keymap.set('n', 'gD', '<cmd>Telescope lsp_declaration<cr>', opts)
-    vim.keymap.set('n', 'gi', '<cmd>Telescope lsp_implementation<cr>', opts)
-    vim.keymap.set('n', 'go', '<cmd>Telescope lsp_type_definitions<cr>', opts)
+    vim.keymap.set('n', 'K', function()
+      vim.lsp.buf.hover({ border = 'rounded' })
+    end, opts)
+    vim.keymap.set('n', 'gd', '<cmd>Telescope lsp_definitions<cr>', opts)  -- where it's defined
+    vim.keymap.set('n', 'gD', '<cmd>Telescope lsp_type_definitions<cr>', opts) -- type of it
+    vim.keymap.set('n', 'go', '<cmd>Telescope lsp_implementations<cr>', opts) -- implementations (was gi)
+    vim.keymap.set('n', 'gi', '<cmd>Telescope lsp_incoming_calls<cr>', opts) -- who calls this
     vim.keymap.set('n', 'gr', '<cmd>Telescope lsp_references<cr>', opts)
-    vim.keymap.set('n', 'gs', '<cmd>lua vim.lsp.buf.signature_help()<cr>', opts)
+    vim.keymap.set('n', 'gs', function()
+      vim.lsp.buf.signature_help({ border = 'rounded' })
+    end, opts)
     vim.keymap.set('n', '<F2>', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
     vim.keymap.set({ 'n', 'x' }, '<leader>=', '<cmd>lua vim.lsp.buf.format({async = true})<cr>', opts)
     vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
@@ -43,6 +47,7 @@ vim.diagnostic.config({
   virtual_text = true,
   signs = false,
   underline = true,
+  float = { border = 'rounded' },
 })
 
 -- Autocompletion through nvim-cmp
@@ -59,8 +64,8 @@ cmp.setup({
     end,
   },
   mapping = cmp.mapping.preset.insert({
-    ['<C-k>'] = cmp.mapping.select_prev_item(cmp.select),
-    ['<C-j>'] = cmp.mapping.select_next_item(cmp.select),
+    ['<C-k>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Select }),
+    ['<C-j>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
     ['<C-y>'] = cmp.mapping.confirm({ select = true }),
     ['<C-Space>'] = cmp.mapping.complete(),
   }),

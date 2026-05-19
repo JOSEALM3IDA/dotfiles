@@ -28,7 +28,8 @@ return {
                 "lua_ls",
                 "bashls",
                 "rust_analyzer",
-                "pyright"
+                "pyright",
+                "omnisharp"
             },
             handlers = {
                 function(server_name)
