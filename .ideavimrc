@@ -3,6 +3,8 @@ set which-key
 set notimeout
 set multicursor
 set peekabo
+set ignorecase
+set smartcase
 
 sethandler <C-c> a:ide
 sethandler <C-v> a:ide
